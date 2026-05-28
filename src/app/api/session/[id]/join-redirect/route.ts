@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getBaseUrlFromRequest } from "@/lib/server-base-url";
-import { parseUiLocale } from "@/lib/ui-locale";
+import { getDefaultUiLocale, parseUiLocale } from "@/lib/ui-locale";
 import { repository } from "@/lib/storage/repository";
 
 function joinErrorUrl(
@@ -24,7 +24,9 @@ export async function POST(
   const { id: sessionId } = await params;
   const origin = getBaseUrlFromRequest(request);
   const formData = await request.formData();
-  const ui = parseUiLocale(String(formData.get("ui") ?? "ja"));
+  const ui = parseUiLocale(
+    String(formData.get("ui") ?? getDefaultUiLocale())
+  );
 
   const name = String(formData.get("name") ?? "").trim();
   const affiliation = String(formData.get("affiliation") ?? "").trim();

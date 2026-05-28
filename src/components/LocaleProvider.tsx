@@ -10,7 +10,11 @@ import {
 } from "react";
 import { translate } from "@/i18n/messages";
 import type { UiLocale } from "@/lib/ui-locale";
-import { UI_LOCALE_STORAGE_KEY, getStoredUiLocale } from "@/lib/ui-locale";
+import {
+  UI_LOCALE_STORAGE_KEY,
+  getDefaultUiLocale,
+  getStoredUiLocale,
+} from "@/lib/ui-locale";
 
 interface LocaleContextValue {
   locale: UiLocale;
@@ -19,13 +23,13 @@ interface LocaleContextValue {
 }
 
 const LocaleContext = createContext<LocaleContextValue>({
-  locale: "ja",
+  locale: getDefaultUiLocale(),
   setLocale: () => {},
   t: (key) => key,
 });
 
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<UiLocale>("ja");
+  const [locale, setLocaleState] = useState<UiLocale>(getDefaultUiLocale);
 
   useEffect(() => {
     const stored = getStoredUiLocale();

@@ -2,13 +2,15 @@
 
 import { redirect } from "next/navigation";
 import { repository } from "@/lib/storage/repository";
-import { parseUiLocale } from "@/lib/ui-locale";
+import { getDefaultUiLocale, parseUiLocale } from "@/lib/ui-locale";
 
 export async function joinParticipantAction(
   sessionId: string,
   formData: FormData
 ): Promise<void> {
-  const ui = parseUiLocale(String(formData.get("ui") ?? "ja"));
+  const ui = parseUiLocale(
+    String(formData.get("ui") ?? getDefaultUiLocale())
+  );
   const name = String(formData.get("name") ?? "").trim();
   const affiliation = String(formData.get("affiliation") ?? "").trim();
   const languageCode = String(formData.get("languageCode") ?? "ja");
