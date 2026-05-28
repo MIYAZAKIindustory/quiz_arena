@@ -1,0 +1,63 @@
+"use client";
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+import { translate } from "@/i18n/messages";
+import type { UiLocale } from "@/lib/ui-locale";
+import { UI_LOCALE_STORAGE_KEY, getStoredUiLocale } from "@/lib/ui-locale";
+
+interface LocaleContextValue {
+  locale: UiLocale;
+  setLocale: (locale: UiLocale) => void;
+  t: (key: string) => string;
+}
+
+const LocaleContext = createContext<LocaleContextValue>({
+  locale: "ja",
+  setLocale: () => {},
+  t: (key) => key,
+});
+
+export function LocaleProvider({ children }: { children: React.ReactNode }) {
+  const [locale, setLocaleState] = useState<UiLocale>("ja");
+
+  useEffect(() => {
+    const stored = getStoredUiLocale();
+    setLocaleState(stored);
+    document.documentElement.lang = stored === "zh" ? "zh-CN" : stored;
+  }, []);
+
+  const setLocale = useCallback((next: UiLocale) => {
+    setLocaleState(next);
+    try {
+      localStorage.setItem(UI_LOCALE_STORAGE_KEY, next);
+    } catch {
+      /* プライベートブラウズ等 */
+    }
+    document.documentElement.lang = next === "zh" ? "zh-CN" : next;
+  }, []);
+
+  const t = useCallback(
+    (key: string) => translate(locale, key),
+    [locale]
+  );
+
+  const value = useMemo(
+    () => ({ locale, setLocale, t }),
+    [locale, setLocale, t]
+  );
+
+  return (
+    <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>
+  );
+}
+
+export function useLocale() {
+  return useContext(LocaleContext);
+}

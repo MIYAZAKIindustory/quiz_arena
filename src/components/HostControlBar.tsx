@@ -1,0 +1,112 @@
+"use client";
+
+import Link from "next/link";
+import { useLocale } from "@/components/LocaleProvider";
+import { Button } from "@/components/ui/Button";
+import {
+  buildSessionSteps,
+  sessionToStep,
+  stepIndex,
+} from "@/lib/session-steps";
+import type { Question, QuizSession } from "@/types";
+
+interface HostControlBarProps {
+  sessionId: string;
+  session: QuizSession | undefined;
+  questions: Question[];
+  busy: boolean;
+  onPrevious: () => void;
+  onNext: () => void;
+  onStart: () => void;
+  onOpenQr: () => void;
+}
+
+export function HostControlBar({
+  sessionId,
+  session,
+  questions,
+  busy,
+  onPrevious,
+  onNext,
+  onStart,
+  onOpenQr,
+}: HostControlBarProps) {
+  const { t } = useLocale();
+
+  const steps = buildSessionSteps(questions);
+  const current = session ? sessionToStep(session) : null;
+  const idx = current ? stepIndex(steps, current) : -1;
+  const canBack = idx > 0;
+  const canNext = idx >= 0 && idx < steps.length - 1;
+  const isLobby = session?.phase === "lobby";
+  const isFinished = session?.phase === "finished";
+
+  const actionBtn =
+    "flex min-h-[3.5rem] w-full items-center justify-center rounded-xl border-2 border-slate-200 bg-white px-3 py-3 text-center font-bold shadow-sm transition hover:border-amber-400 hover:bg-amber-50/50 disabled:opacity-50";
+
+  return (
+    <div className="flex h-full min-h-0 flex-col gap-4">
+      <p className="text-center text-xs font-bold uppercase tracking-wide text-slate-500">
+        {t("host.controlTitle")}
+      </p>
+
+      <div className="grid grid-cols-3 gap-2 md:gap-3">
+        <Button
+          size="lg"
+          variant="secondary"
+          className="min-h-[4rem] w-full text-base"
+          disabled={busy || !canBack}
+          onClick={onPrevious}
+        >
+          ← {t("common.previous")}
+        </Button>
+
+        {isLobby ? (
+          <Button
+            size="lg"
+            className="min-h-[4rem] w-full text-base"
+            disabled={busy}
+            onClick={onStart}
+          >
+            {t("host.startQuizBtn")}
+          </Button>
+        ) : isFinished ? (
+          <Link href={`/display/${sessionId}`} target="_blank" className="block">
+            <Button size="lg" className="min-h-[4rem] w-full text-base">
+              {t("host.toResults")}
+            </Button>
+          </Link>
+        ) : (
+          <div className="flex min-h-[4rem] items-center justify-center rounded-xl border-2 border-amber-200 bg-amber-50 px-2 text-center text-lg font-black text-amber-900">
+            {current?.kind === "sample"
+              ? t("host.stepSample")
+              : current?.kind === "question"
+                ? `Q${current.index + 1}`
+                : "—"}
+          </div>
+        )}
+
+        <Button
+          size="lg"
+          className="min-h-[4rem] w-full text-base"
+          disabled={busy || !canNext}
+          onClick={onNext}
+        >
+          {t("common.next")} →
+        </Button>
+      </div>
+
+      <div className="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-2">
+        <button type="button" className={actionBtn} onClick={onOpenQr}>
+          {t("host.openQr")}
+        </button>
+        <Link href={`/display/${sessionId}/qr`} target="_blank" className={actionBtn}>
+          {t("host.monitorQr")}
+        </Link>
+        <Link href={`/display/${sessionId}`} target="_blank" className={actionBtn}>
+          {t("host.openDisplay")}
+        </Link>
+      </div>
+    </div>
+  );
+}
