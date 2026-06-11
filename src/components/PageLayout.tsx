@@ -7,6 +7,7 @@ interface PageLayoutProps {
   right?: React.ReactNode;
   showMenu?: boolean;
   showLocaleSwitch?: boolean;
+  compactHeader?: boolean;
   /** タイトルヘッダー直下に固定表示する補助バー（クイズ構成選択など） */
   belowHeader?: React.ReactNode;
   children: React.ReactNode;
@@ -18,6 +19,7 @@ export function PageLayout({
   right,
   showMenu = true,
   showLocaleSwitch = true,
+  compactHeader = false,
   belowHeader,
   children,
   mainClassName = "",
@@ -30,6 +32,7 @@ export function PageLayout({
           right={right}
           showMenu={showMenu}
           showLocaleSwitch={showLocaleSwitch}
+          compact={compactHeader}
         />
         {belowHeader}
       </div>

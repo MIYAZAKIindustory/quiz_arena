@@ -43,29 +43,35 @@ export function DisplayQuestionBoard({
     getQuestionView(question, displayLangs[0] ?? "ja")?.timeLimitSeconds ?? 30;
 
   const questionTextClass = compact
-    ? "text-[11px] leading-snug font-semibold"
+    ? "text-[clamp(0.625rem,1.8vmin,0.75rem)] leading-snug font-semibold"
     : large
-      ? "text-xl font-bold leading-snug md:text-3xl lg:text-4xl"
-      : "text-lg font-bold leading-snug md:text-2xl";
+      ? "text-[clamp(1rem,2.8vmin,2.25rem)] font-bold leading-snug"
+      : "text-[clamp(0.875rem,2.2vmin,1.5rem)] font-bold leading-snug";
 
   const choiceTextClass = compact
-    ? "text-[10px] leading-tight"
+    ? "text-[clamp(0.5625rem,1.5vmin,0.6875rem)] leading-tight"
     : large
-      ? "text-base font-semibold md:text-xl lg:text-2xl"
-      : "text-sm font-semibold md:text-lg";
+      ? "text-[clamp(0.75rem,2vmin,1.5rem)] font-semibold leading-snug"
+      : "text-[clamp(0.6875rem,1.8vmin,1.125rem)] font-semibold leading-snug";
 
   const labelBadgeClass = compact
     ? "h-6 w-6 text-xs"
     : large
-      ? "h-12 w-12 text-xl md:text-2xl"
-      : "h-9 w-9 text-base";
+      ? "h-[clamp(2rem,5vmin,3rem)] w-[clamp(2rem,5vmin,3rem)] text-[clamp(0.875rem,2vmin,1.25rem)]"
+      : "h-[clamp(1.75rem,4vmin,2.25rem)] w-[clamp(1.75rem,4vmin,2.25rem)] text-[clamp(0.75rem,1.6vmin,1rem)]";
 
   return (
-    <div className={`flex h-full min-h-0 flex-1 flex-col ${compact ? "gap-2" : "gap-4 md:gap-6"}`}>
+    <div
+      className={`display-stage flex h-full min-h-0 flex-1 flex-col overflow-hidden ${
+        compact ? "gap-1.5 p-1" : "gap-[clamp(0.5rem,1.5vmin,1.5rem)] p-[clamp(0.25rem,1vmin,1rem)]"
+      }`}
+    >
       {showSampleBadge && sampleBadge && (
         <p
           className={`shrink-0 rounded bg-amber-100 text-center font-medium text-amber-900 ${
-            compact ? "px-2 py-0.5 text-[10px]" : "px-3 py-1 text-sm"
+            compact
+              ? "px-2 py-0.5 text-[10px]"
+              : "px-3 py-1 text-[clamp(0.625rem,1.4vmin,0.875rem)]"
           }`}
         >
           {sampleBadge}
@@ -84,22 +90,25 @@ export function DisplayQuestionBoard({
           large={large && !compact}
         />
         <p
-          className={`font-black text-emerald-700 ${
-            compact ? "text-xs" : "text-2xl md:text-4xl"
+          className={`font-black tabular-nums text-emerald-700 ${
+            compact
+              ? "text-xs"
+              : "text-[clamp(1.25rem,4vmin,2.5rem)]"
           }`}
         >
           {answeredCount}
-          <span className={compact ? "text-slate-400" : "text-slate-500"}>
+          <span className="text-slate-500">
             {" "}
             / {participantCount}
           </span>
         </p>
       </div>
 
-      {/* 上段: 問題文（全幅・各言語） */}
       <div
-        className={`w-full shrink-0 rounded-xl border border-slate-200 bg-white/90 ${
-          compact ? "space-y-1 p-2" : "space-y-2 p-4 md:space-y-3 md:p-6"
+        className={`w-full min-h-0 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-white/90 ${
+          compact
+            ? "max-h-[28%] space-y-1 p-2"
+            : "max-h-[32vh] space-y-[clamp(0.25rem,0.8vmin,0.75rem)] p-[clamp(0.5rem,1.5vmin,1.5rem)]"
         }`}
       >
         {displayLangs.map((code) => {
@@ -113,17 +122,18 @@ export function DisplayQuestionBoard({
         })}
       </div>
 
-      {/* 下段: 4択 2×2（各マスに全言語） */}
       <div
         className={`grid min-h-0 flex-1 grid-cols-2 grid-rows-2 ${
-          compact ? "gap-1" : "gap-3 md:gap-4"
+          compact ? "gap-1" : "gap-[clamp(0.375rem,1vmin,1rem)]"
         }`}
       >
         {CHOICE_LABELS.map((label) => (
           <div
             key={label}
-            className={`flex min-h-0 flex-col rounded-xl border-2 ${choiceCellStyles[label]} ${
-              compact ? "gap-1 p-1.5" : "gap-2 p-3 md:p-4"
+            className={`flex min-h-0 flex-col overflow-hidden rounded-xl border-2 ${choiceCellStyles[label]} ${
+              compact
+                ? "gap-1 p-1.5"
+                : "gap-[clamp(0.25rem,0.8vmin,0.5rem)] p-[clamp(0.375rem,1vmin,1rem)]"
             }`}
           >
             <span
@@ -131,13 +141,17 @@ export function DisplayQuestionBoard({
             >
               {label}
             </span>
-            <div className={`flex min-h-0 flex-1 flex-col justify-center ${compact ? "gap-0.5" : "gap-1.5"}`}>
+            <div
+              className={`flex min-h-0 flex-1 flex-col justify-center overflow-hidden ${
+                compact ? "gap-0.5" : "gap-[clamp(0.125rem,0.5vmin,0.375rem)]"
+              }`}
+            >
               {displayLangs.map((code) => {
                 const view = getQuestionView(question, code);
                 const text = view?.[`choice${label}` as keyof typeof view] as string;
                 if (!text) return null;
                 return (
-                  <p key={code} className={choiceTextClass}>
+                  <p key={code} className={`${choiceTextClass} line-clamp-3`}>
                     {text}
                   </p>
                 );

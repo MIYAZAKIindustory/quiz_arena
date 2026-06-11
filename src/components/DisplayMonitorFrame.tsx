@@ -14,7 +14,7 @@ export function DisplayMonitorFrame({
     <div className={`flex flex-col p-3 ${className}`}>
       <div className="relative mx-auto w-full max-w-full">
         <div className="aspect-video w-full overflow-hidden rounded-lg border-2 border-slate-600 bg-[var(--main-bg,#f1f5f9)] shadow-inner">
-          <div className="flex h-full w-full flex-col overflow-auto p-2 md:p-3">
+          <div className="flex h-full w-full min-h-0 flex-col overflow-hidden p-1">
             {children}
           </div>
         </div>

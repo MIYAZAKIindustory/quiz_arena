@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useLocale } from "@/components/LocaleProvider";
 import { Button } from "@/components/ui/Button";
+import { useDisplayLangGuide } from "@/hooks/useDisplayLangGuide";
 import {
   buildSessionSteps,
   sessionToStep,
@@ -32,6 +33,8 @@ export function HostControlBar({
   onOpenQr,
 }: HostControlBarProps) {
   const { t } = useLocale();
+  const { enabled: langGuideOnMonitor, toggle: toggleLangGuide } =
+    useDisplayLangGuide();
 
   const steps = buildSessionSteps(questions);
   const current = session ? sessionToStep(session) : null;
@@ -106,6 +109,17 @@ export function HostControlBar({
         <Link href={`/display/${sessionId}`} target="_blank" className={actionBtn}>
           {t("host.openDisplay")}
         </Link>
+        <button
+          type="button"
+          className={`${actionBtn} ${
+            langGuideOnMonitor ? "border-emerald-300 bg-emerald-50/80" : ""
+          }`}
+          onClick={toggleLangGuide}
+        >
+          {langGuideOnMonitor
+            ? t("host.hideLangGuideOnMonitor")
+            : t("host.showLangGuideOnMonitor")}
+        </button>
       </div>
     </div>
   );

@@ -89,6 +89,21 @@ export const repository = {
     return undefined;
   },
 
+  /** 開催中セッション用（スナップショットを最優先・Railway 複数台対策の一部） */
+  getQuizForSession(session: QuizSession): Quiz | undefined {
+    const catalog = this.getLanguages();
+    if (session.quizSnapshot) {
+      return normalizeQuiz(session.quizSnapshot, catalog);
+    }
+    return this.getQuiz(session.quizId);
+  },
+
+  getSortedQuestionsForSession(session: QuizSession): Question[] {
+    const quiz = this.getQuizForSession(session);
+    if (!quiz) return [];
+    return sortQuestions(quiz.questions);
+  },
+
   /** サンプルのみディスク永続。ユーザー作成分はメモリのみ（開催用） */
   saveQuiz(quiz: Quiz): Quiz {
     const normalized = normalizeQuiz(
@@ -169,7 +184,7 @@ export const repository = {
     const store = memoryStore.get();
     return store.sessions
       .map((session) => {
-        const quiz = this.getQuiz(session.quizId);
+        const quiz = this.getQuizForSession(session);
         if (!quiz) return null;
         const participantCount = store.participants.filter(
           (p) => p.sessionId === session.id
@@ -249,7 +264,7 @@ export const repository = {
     const session = store.sessions.find((s) => s.id === sessionId);
     if (!session) return { error: "セッションが見つかりません" };
 
-    const quiz = this.getQuiz(session.quizId);
+    const quiz = this.getQuizForSession(session);
     if (!quiz) return { error: "クイズが見つかりません" };
 
     const allowed = quiz.quizLanguageCodes ?? [];
@@ -292,7 +307,7 @@ export const repository = {
     const session = this.getSession(sessionId);
     if (!session) return { ok: false, error: "セッションが見つかりません" };
 
-    const quiz = this.getQuiz(session.quizId);
+    const quiz = this.getQuizForSession(session);
     if (!quiz) return { ok: false, error: "クイズが見つかりません" };
 
     const allowed = quiz.quizLanguageCodes ?? [];
@@ -322,7 +337,7 @@ export const repository = {
   },
 
   getCurrentQuestion(session: QuizSession): Question | null {
-    const questions = this.getSortedQuestions(session.quizId);
+    const questions = this.getSortedQuestionsForSession(session);
     if (session.phase === "sample") {
       return questions.find((q) => q.isSample) ?? null;
     }
@@ -353,7 +368,7 @@ export const repository = {
     const session = this.getSession(sessionId);
     if (!session) return null;
 
-    const questions = this.getSortedQuestions(session.quizId);
+    const questions = this.getSortedQuestionsForSession(session);
     const hasSample = questions.some((q) => q.isSample);
     const regularCount = questions.filter((q) => !q.isSample).length;
 
@@ -402,7 +417,7 @@ export const repository = {
   advanceSession(sessionId: string): QuizSession | null {
     const session = this.getSession(sessionId);
     if (!session) return null;
-    const steps = buildSessionSteps(this.getSortedQuestions(session.quizId));
+    const steps = buildSessionSteps(this.getSortedQuestionsForSession(session));
     const current = sessionToStep(session);
     const idx = stepIndex(steps, current);
     if (idx < 0 || idx >= steps.length - 1) return session;
@@ -412,7 +427,7 @@ export const repository = {
   retreatSession(sessionId: string): QuizSession | null {
     const session = this.getSession(sessionId);
     if (!session) return null;
-    const steps = buildSessionSteps(this.getSortedQuestions(session.quizId));
+    const steps = buildSessionSteps(this.getSortedQuestionsForSession(session));
     const current = sessionToStep(session);
     const idx = stepIndex(steps, current);
     if (idx <= 0) return session;
@@ -438,7 +453,7 @@ export const repository = {
     );
     if (existing) return { error: "すでに回答済みです" };
 
-    const quiz = this.getQuiz(session.quizId);
+    const quiz = this.getQuizForSession(session);
     if (!quiz) return { error: "クイズが見つかりません" };
     const question = quiz.questions.find((q) => q.id === params.questionId);
     if (!question) return { error: "問題が見つかりません" };
@@ -490,7 +505,7 @@ export const repository = {
     const session = this.getSession(sessionId);
     if (!session) return [];
     const participants = this.getSessionParticipants(sessionId);
-    const quiz = this.getQuiz(session.quizId);
+    const quiz = this.getQuizForSession(session);
     if (!quiz) return [];
     const answers = this.getSessionAnswers(sessionId);
     return calculateRankings(participants, quiz.questions, answers);
@@ -501,10 +516,10 @@ export const repository = {
     const session = this.getSession(sessionId);
     if (!session) return null;
 
-    const quiz = this.getQuiz(session.quizId);
+    const quiz = this.getQuizForSession(session);
     if (!quiz) return null;
 
-    const questions = this.getSortedQuestions(session.quizId);
+    const questions = this.getSortedQuestionsForSession(session);
     const currentQuestion = this.getCurrentQuestion(session);
     const participants = this.getSessionParticipants(sessionId);
     const answeredCount = currentQuestion

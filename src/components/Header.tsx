@@ -16,6 +16,7 @@ interface HeaderProps {
   className?: string;
   showMenu?: boolean;
   showLocaleSwitch?: boolean;
+  compact?: boolean;
 }
 
 export function Header({
@@ -25,13 +26,18 @@ export function Header({
   className = "",
   showMenu = true,
   showLocaleSwitch = true,
+  compact = false,
 }: HeaderProps) {
   const { t } = useLocale();
   const homeLabel = t("nav.quizEdit");
 
   return (
     <header
-      className={`app-header relative flex min-h-[4.25rem] shrink-0 items-center justify-center overflow-visible px-14 py-2 md:min-h-[5rem] md:px-20 md:py-3 ${className}`}
+      className={`app-header relative flex shrink-0 items-center justify-center overflow-visible ${
+        compact
+          ? "app-header--display min-h-[2.75rem] px-4 py-1.5"
+          : "min-h-[4.25rem] px-14 py-2 md:min-h-[5rem] md:px-20 md:py-3"
+      } ${className}`}
     >
       <Link
         href={homeHref}

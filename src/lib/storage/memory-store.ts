@@ -3,9 +3,18 @@ import "server-only";
 import { existsSync, statSync } from "fs";
 import { ensureCatalogQuiz, stripStoreForDisk } from "./catalog-quiz.server";
 import { readStoreFromDisk, writeStoreToDisk } from "./file-persist.server";
+import { findRuntimeQuiz } from "./runtime-quiz.server";
 import { getStoreFilePath } from "./store-path.server";
 import { createInitialStore } from "./seed";
 import type { AppStore } from "@/types";
+
+function repairSessionSnapshots(store: AppStore): void {
+  for (const session of store.sessions) {
+    if (session.quizSnapshot) continue;
+    const runtime = findRuntimeQuiz(store, session.quizId);
+    if (runtime) session.quizSnapshot = runtime;
+  }
+}
 
 const GLOBAL_KEY = "__safety_quiz_store__";
 const STORE_FILE = getStoreFilePath();
@@ -44,6 +53,7 @@ function syncFromDiskIfNewer(): void {
   const disk = readStoreFromDisk();
   if (disk) {
     ensureCatalogQuiz(disk);
+    repairSessionSnapshots(disk);
     g[GLOBAL_KEY] = disk;
     g[GLOBAL_MTIME_KEY] = diskMtime;
   }
@@ -59,6 +69,7 @@ function loadStore(): AppStore {
   const disk = readStoreFromDisk();
   if (disk) {
     ensureCatalogQuiz(disk);
+    repairSessionSnapshots(disk);
     g[GLOBAL_KEY] = disk;
     if (existsSync(STORE_FILE)) {
       g[GLOBAL_MTIME_KEY] = statSync(STORE_FILE).mtimeMs;
@@ -69,6 +80,7 @@ function loadStore(): AppStore {
 
   g[GLOBAL_KEY] = createInitialStore();
   ensureCatalogQuiz(g[GLOBAL_KEY]);
+  repairSessionSnapshots(g[GLOBAL_KEY]);
   if (USE_FILE_PERSISTENCE) {
     writeStoreToDisk(stripStoreForDisk(g[GLOBAL_KEY]));
     if (existsSync(STORE_FILE)) {

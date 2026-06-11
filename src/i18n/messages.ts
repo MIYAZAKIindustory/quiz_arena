@@ -119,6 +119,8 @@ const ja = {
     createQuizConfig: "新しいクイズ構成",
     editQuizConfigs: "構成を編集",
     newQuizNamePrompt: "クイズ構成の名前を入力してください",
+    showLangGuideOnMonitor: "モニターに言語説明を表示",
+    hideLangGuideOnMonitor: "モニターの言語説明を非表示",
   },
   quiz: {
     editTitle: "クイズ編集",
@@ -355,7 +357,7 @@ const en: DeepStringRecord<typeof ja> = {
     affiliation: "Affiliation",
     score: "Score",
     totalTime: "Total time",
-    seconds: "sec",
+    seconds: "s",
     required: "Required",
     close: "Close",
     sessionId: "Session ID",
@@ -439,6 +441,8 @@ const en: DeepStringRecord<typeof ja> = {
     createQuizConfig: "New quiz set",
     editQuizConfigs: "Edit sets",
     newQuizNamePrompt: "Enter a name for this quiz set",
+    showLangGuideOnMonitor: "Show language guide on monitor",
+    hideLangGuideOnMonitor: "Hide language guide on monitor",
   },
   quiz: {
     editTitle: "Edit quiz",
@@ -755,6 +759,8 @@ const zh: DeepStringRecord<typeof ja> = {
     createQuizConfig: "新建问答构成",
     editQuizConfigs: "编辑构成",
     newQuizNamePrompt: "请输入问答构成的名称",
+    showLangGuideOnMonitor: "在显示器显示语言说明",
+    hideLangGuideOnMonitor: "隐藏显示器语言说明",
   },
   quiz: {
     editTitle: "编辑问答",
