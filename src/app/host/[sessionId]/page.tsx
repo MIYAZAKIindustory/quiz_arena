@@ -97,6 +97,8 @@ export default function HostControlPage({
                 sessionId={sessionId}
                 session={state?.session}
                 questions={questions}
+                prizeCount={state?.quiz.prizeCount}
+                participantCount={state?.participantCount}
                 busy={busy}
                 onPrevious={handlePrevious}
                 onNext={handleNext}

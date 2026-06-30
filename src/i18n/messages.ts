@@ -126,6 +126,10 @@ const ja = {
     answerRevealing: "正答表示中",
     showCorrectAnswer: "正答を表示",
     nextQuestion: "次の問題へ",
+    exportExcel: "結果をExcel出力",
+    previewResults: "結果発表プレビュー",
+    resultsPreviewTitle: "結果発表（プレビュー）",
+    resultsPreviewHint: "サンプルデータ30名のデモです",
   },
   quiz: {
     editTitle: "クイズ編集",
@@ -322,6 +326,7 @@ const ja = {
     firstPlace: "第1位",
     belowRank: "位以下",
     points: "点",
+    scrollHint: "スクロールで全体を確認できます",
   },
 } as const;
 
@@ -456,6 +461,10 @@ const en: DeepStringRecord<typeof ja> = {
     answerRevealing: "Showing answer",
     showCorrectAnswer: "Show answer",
     nextQuestion: "Next question",
+    exportExcel: "Export results (Excel)",
+    previewResults: "Preview results ceremony",
+    resultsPreviewTitle: "Results (preview)",
+    resultsPreviewHint: "Demo with 30 sample participants",
   },
   quiz: {
     editTitle: "Edit quiz",
@@ -654,6 +663,7 @@ const en: DeepStringRecord<typeof ja> = {
     firstPlace: "1st place",
     belowRank: "th place and below",
     points: " pts",
+    scrollHint: "Scroll to see the full list",
   },
 };
 
@@ -782,6 +792,10 @@ const zh: DeepStringRecord<typeof ja> = {
     answerRevealing: "显示正确答案",
     showCorrectAnswer: "显示正确答案",
     nextQuestion: "下一题",
+    exportExcel: "导出结果（Excel）",
+    previewResults: "结果发表预览",
+    resultsPreviewTitle: "结果发表（预览）",
+    resultsPreviewHint: "30名样本数据演示",
   },
   quiz: {
     editTitle: "编辑问答",
@@ -972,6 +986,7 @@ const zh: DeepStringRecord<typeof ja> = {
     firstPlace: "第1名",
     belowRank: "名以下",
     points: "分",
+    scrollHint: "可滚动查看全部排名",
   },
 };
 

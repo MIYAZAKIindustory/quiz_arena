@@ -64,10 +64,13 @@ export function DisplaySessionContent({
       );
     }
     return (
-      <ResultsCeremony
-        rankings={rankings}
-        prizeCount={state.quiz.prizeCount}
-      />
+      <div className="flex h-full min-h-0 flex-1 flex-col overflow-hidden">
+        <ResultsCeremony
+          rankings={rankings}
+          prizeCount={state.quiz.prizeCount}
+          monitor
+        />
+      </div>
     );
   }
 

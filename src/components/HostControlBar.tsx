@@ -15,6 +15,8 @@ interface HostControlBarProps {
   sessionId: string;
   session: QuizSession | undefined;
   questions: Question[];
+  prizeCount?: number;
+  participantCount?: number;
   busy: boolean;
   onPrevious: () => void;
   onNext: () => void;
@@ -27,6 +29,8 @@ export function HostControlBar({
   sessionId,
   session,
   questions,
+  prizeCount = 20,
+  participantCount = 0,
   busy,
   onPrevious,
   onNext,
@@ -147,6 +151,24 @@ export function HostControlBar({
         >
           {revealMode ? t("host.revealAnswerOn") : t("host.revealAnswerOff")}
         </button>
+        <a
+          href={`/api/session/${sessionId}/export`}
+          download
+          className={`${actionBtn} ${participantCount === 0 ? "pointer-events-none opacity-50" : ""}`}
+          aria-disabled={participantCount === 0}
+          onClick={(e) => {
+            if (participantCount === 0) e.preventDefault();
+          }}
+        >
+          {t("host.exportExcel")}
+        </a>
+        <Link
+          href={`/display/preview/results?prize=${prizeCount}`}
+          target="_blank"
+          className={actionBtn}
+        >
+          {t("host.previewResults")}
+        </Link>
       </div>
     </div>
   );
