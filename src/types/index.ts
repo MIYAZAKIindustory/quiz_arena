@@ -75,6 +75,10 @@ export interface QuizSession {
   currentQuestionIndex: number;
   questionStartedAt: string | null;
   createdAt: string;
+  /** 各問題の直後に正答を表示してから次へ進む */
+  revealAnswerAfterQuestion?: boolean;
+  /** 現在の問題で正答表示中 */
+  answerRevealed?: boolean;
   /** 開催中のみ保持（ワーカー間・再起動後の getQuiz 用） */
   quizSnapshot?: Quiz;
 }

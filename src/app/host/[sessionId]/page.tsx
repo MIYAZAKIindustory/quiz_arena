@@ -62,7 +62,14 @@ export default function HostControlPage({
     runControl(() => api.sessionControl(sessionId, "previous"));
 
   const handleGoto = (step: SessionStep) =>
-    runControl(() => api.sessionControl(sessionId, "goto", step));
+    runControl(() => api.sessionControl(sessionId, "goto", { step }));
+
+  const handleToggleRevealMode = () => {
+    const enabled = !(state?.session?.revealAnswerAfterQuestion ?? false);
+    runControl(() =>
+      api.sessionControl(sessionId, "setRevealMode", { enabled })
+    );
+  };
 
   const questions = state?.questions ?? [];
 
@@ -95,6 +102,7 @@ export default function HostControlPage({
                 onNext={handleNext}
                 onStart={handleStart}
                 onOpenQr={() => setShowQr(true)}
+                onToggleRevealMode={handleToggleRevealMode}
               />
             </div>
 

@@ -13,5 +13,6 @@ export function getSessionLivePayload(
     phase: state.session.phase,
     questionId: state.currentQuestion?.id ?? null,
     questionStartedAt: state.session.questionStartedAt,
+    answerRevealed: !!state.session.answerRevealed,
   };
 }

@@ -24,7 +24,9 @@ export default function DisplayPage({
   } else if (state?.currentQuestion?.isSample) {
     screenTitle = t("display.sampleSubtitle");
   } else if (session?.phase === "question") {
-    screenTitle = `${t("display.screenTitle")} · ${t("display.answeredCount")} ${state?.answeredCount ?? 0}/${state?.participantCount ?? 0}`;
+    screenTitle = state?.session?.answerRevealed
+      ? t("display.correctAnswer")
+      : `${t("display.screenTitle")} · ${t("display.answeredCount")} ${state?.answeredCount ?? 0}/${state?.participantCount ?? 0}`;
   }
 
   return (

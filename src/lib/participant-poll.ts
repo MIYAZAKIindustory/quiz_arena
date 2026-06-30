@@ -23,10 +23,19 @@ export function getParticipantPollState(
       )
     : false;
 
+  const currentAnswer = state.currentQuestion
+    ? repository.getParticipantAnswer(
+        sessionId,
+        participantId,
+        state.currentQuestion.id
+      )
+    : undefined;
+
   return {
     session: state.session,
     currentQuestion: state.currentQuestion,
     hasAnsweredCurrent,
+    currentAnswerSelected: currentAnswer?.selected ?? null,
     participant: {
       id: participant.id,
       name: participant.name,

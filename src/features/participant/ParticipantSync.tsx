@@ -11,6 +11,7 @@ interface ParticipantSyncProps {
   sessionId: string;
   enabled: boolean;
   initialKey: string;
+  onLiveChange?: (payload: SessionLivePayload) => Promise<void>;
 }
 
 /** 司会進行の変更を SSE で受け取り、参加者画面を更新する */
@@ -18,13 +19,19 @@ export function ParticipantSync({
   sessionId,
   enabled,
   initialKey,
+  onLiveChange,
 }: ParticipantSyncProps) {
   const router = useRouter();
   const lastKeyRef = useRef(initialKey);
+  const onLiveChangeRef = useRef(onLiveChange);
 
   useEffect(() => {
     lastKeyRef.current = initialKey;
   }, [initialKey]);
+
+  useEffect(() => {
+    onLiveChangeRef.current = onLiveChange;
+  }, [onLiveChange]);
 
   useEffect(() => {
     if (!enabled) return;
@@ -33,9 +40,14 @@ export function ParticipantSync({
     let retryTimer: ReturnType<typeof setTimeout> | null = null;
     let closed = false;
 
-    const applyPayload = (data: SessionLivePayload) => {
+    const applyPayload = async (data: SessionLivePayload) => {
       const key = sessionLiveKey(data);
       if (key === lastKeyRef.current) return;
+      try {
+        await onLiveChangeRef.current?.(data);
+      } catch {
+        /* ignore submit errors; still refresh to sync UI */
+      }
       lastKeyRef.current = key;
       router.refresh();
     };
@@ -49,7 +61,7 @@ export function ParticipantSync({
 
       es.onmessage = (event) => {
         try {
-          applyPayload(JSON.parse(event.data) as SessionLivePayload);
+          void applyPayload(JSON.parse(event.data) as SessionLivePayload);
         } catch {
           /* ignore malformed */
         }

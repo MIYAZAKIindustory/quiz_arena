@@ -8,7 +8,11 @@ export async function POST(
 ) {
   const { id } = await params;
   const body = await request.json();
-  const { action, step } = body as { action: string; step?: SessionStep };
+  const { action, step, enabled } = body as {
+    action: string;
+    step?: SessionStep;
+    enabled?: boolean;
+  };
 
   let session = null;
   if (action === "start") {
@@ -19,6 +23,8 @@ export async function POST(
     session = repository.retreatSession(id);
   } else if (action === "goto" && step) {
     session = repository.goToStep(id, step);
+  } else if (action === "setRevealMode" && typeof enabled === "boolean") {
+    session = repository.setRevealAnswerMode(id, enabled);
   } else {
     return NextResponse.json({ error: "不明な操作です" }, { status: 400 });
   }

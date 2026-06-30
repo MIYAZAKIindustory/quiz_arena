@@ -77,6 +77,7 @@ export function HostPhaseRail({
       {current && (
         <p className="mt-2 text-center text-xs font-medium text-amber-800">
           {t("host.phaseRailCurrent")}: {stepLabel(current, t)}
+          {session?.answerRevealed ? ` · ${t("host.answerRevealing")}` : ""}
         </p>
       )}
     </div>

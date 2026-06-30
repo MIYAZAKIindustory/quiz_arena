@@ -1,5 +1,6 @@
 "use client";
 
+import { AnswerRevealBoard } from "@/components/AnswerRevealBoard";
 import { DisplayQrPanel } from "@/components/DisplayQrPanel";
 import { DisplayQuestionBoard } from "@/components/DisplayQuestionBoard";
 import { ResultsCeremony } from "@/features/results/ResultsCeremony";
@@ -23,8 +24,10 @@ export function DisplaySessionContent({
   const session = state?.session;
   const question = state?.currentQuestion;
   const displayLangs = state?.quiz.displayLanguageCodes ?? ["ja"];
+  const answerRevealed = !!session?.answerRevealed;
   const active =
-    session?.phase === "sample" || session?.phase === "question";
+    (session?.phase === "sample" || session?.phase === "question") &&
+    !answerRevealed;
 
   if (!state || !session) {
     return (
@@ -68,7 +71,20 @@ export function DisplaySessionContent({
     );
   }
 
-  if (!question || !active) return null;
+  if (!question || (!active && !answerRevealed)) return null;
+
+  if (answerRevealed) {
+    return (
+      <AnswerRevealBoard
+        question={question}
+        languageCodes={displayLangs}
+        correctAnswer={question.correctAnswer}
+        correctLabel={t("display.correctAnswer")}
+        large={large}
+        compact={compact}
+      />
+    );
+  }
 
   return (
     <DisplayQuestionBoard

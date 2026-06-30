@@ -20,6 +20,7 @@ interface HostControlBarProps {
   onNext: () => void;
   onStart: () => void;
   onOpenQr: () => void;
+  onToggleRevealMode: () => void;
 }
 
 export function HostControlBar({
@@ -31,6 +32,7 @@ export function HostControlBar({
   onNext,
   onStart,
   onOpenQr,
+  onToggleRevealMode,
 }: HostControlBarProps) {
   const { t } = useLocale();
   const { enabled: langGuideOnMonitor, toggle: toggleLangGuide } =
@@ -39,10 +41,21 @@ export function HostControlBar({
   const steps = buildSessionSteps(questions);
   const current = session ? sessionToStep(session) : null;
   const idx = current ? stepIndex(steps, current) : -1;
-  const canBack = idx > 0;
+  const canBack = idx > 0 || !!session?.answerRevealed;
   const canNext = idx >= 0 && idx < steps.length - 1;
   const isLobby = session?.phase === "lobby";
   const isFinished = session?.phase === "finished";
+  const onQuestion =
+    session?.phase === "sample" || session?.phase === "question";
+  const revealMode = session?.revealAnswerAfterQuestion ?? false;
+  const answerRevealed = session?.answerRevealed ?? false;
+
+  let nextLabel = `${t("common.next")} →`;
+  if (revealMode && onQuestion && !answerRevealed) {
+    nextLabel = `${t("host.showCorrectAnswer")} →`;
+  } else if (revealMode && onQuestion && answerRevealed) {
+    nextLabel = `${t("host.nextQuestion")} →`;
+  }
 
   const actionBtn =
     "flex min-h-[3.5rem] w-full items-center justify-center rounded-xl border-2 border-slate-200 bg-white px-3 py-3 text-center font-bold shadow-sm transition hover:border-amber-400 hover:bg-amber-50/50 disabled:opacity-50";
@@ -80,12 +93,16 @@ export function HostControlBar({
             </Button>
           </Link>
         ) : (
-          <div className="flex min-h-[4rem] items-center justify-center rounded-xl border-2 border-amber-200 bg-amber-50 px-2 text-center text-lg font-black text-amber-900">
-            {current?.kind === "sample"
-              ? t("host.stepSample")
-              : current?.kind === "question"
-                ? `Q${current.index + 1}`
-                : "—"}
+          <div className="flex min-h-[4rem] flex-col items-center justify-center rounded-xl border-2 border-amber-200 bg-amber-50 px-2 text-center font-black text-amber-900">
+            <span className="text-lg">
+              {answerRevealed
+                ? t("host.answerRevealing")
+                : current?.kind === "sample"
+                  ? t("host.stepSample")
+                  : current?.kind === "question"
+                    ? `Q${current.index + 1}`
+                    : "—"}
+            </span>
           </div>
         )}
 
@@ -95,7 +112,7 @@ export function HostControlBar({
           disabled={busy || !canNext}
           onClick={onNext}
         >
-          {t("common.next")} →
+          {nextLabel}
         </Button>
       </div>
 
@@ -119,6 +136,16 @@ export function HostControlBar({
           {langGuideOnMonitor
             ? t("host.hideLangGuideOnMonitor")
             : t("host.showLangGuideOnMonitor")}
+        </button>
+        <button
+          type="button"
+          className={`${actionBtn} sm:col-span-2 ${
+            revealMode ? "border-sky-300 bg-sky-50/80" : ""
+          }`}
+          disabled={busy || isFinished}
+          onClick={onToggleRevealMode}
+        >
+          {revealMode ? t("host.revealAnswerOn") : t("host.revealAnswerOff")}
         </button>
       </div>
     </div>

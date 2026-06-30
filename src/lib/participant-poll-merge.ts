@@ -37,6 +37,12 @@ export function pickNewerParticipantPoll(
   if (incQ && incQ !== curQ) return incoming;
   if (curQ && !incQ) return current;
 
+  if (
+    incoming.session.answerRevealed !== current.session.answerRevealed
+  ) {
+    return incoming;
+  }
+
   if (incoming.hasAnsweredCurrent !== current.hasAnsweredCurrent) {
     return incoming.hasAnsweredCurrent ? incoming : current;
   }

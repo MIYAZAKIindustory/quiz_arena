@@ -1,12 +1,12 @@
+import { ParticipantAnswerForm } from "@/features/participant/ParticipantAnswerForm";
+import { AnswerRevealBoard } from "@/components/AnswerRevealBoard";
 import { ParticipantLanguageBar } from "@/components/ParticipantLanguageBar";
 import { appConfig } from "@/config/appConfig";
 import { translate } from "@/i18n/messages";
 import { getParticipantViewFromPoll } from "@/lib/participant-view";
 import type { ParticipantPollState } from "@/types/participant-poll";
-import type { ChoiceLabel } from "@/types";
 import type { Language } from "@/types";
 import type { UiLocale } from "@/lib/ui-locale";
-const CHOICE_LABELS: ChoiceLabel[] = ["A", "B", "C", "D"];
 
 interface ParticipantScreenProps {
   baseUrl: string;
@@ -16,6 +16,7 @@ interface ParticipantScreenProps {
   error?: string;
   poll: ParticipantPollState;
   quizLanguages: Language[];
+  initialLiveKey?: string;
 }
 
 export function ParticipantScreen({
@@ -26,22 +27,26 @@ export function ParticipantScreen({
   error,
   poll,
   quizLanguages,
+  initialLiveKey = "",
 }: ParticipantScreenProps) {
   const t = (key: string) => translate(ui, key);
   const session = poll.session;
   const view = getParticipantViewFromPoll(poll);
+  const answerRevealed = !!session.answerRevealed;
   const answered = poll.hasAnsweredCurrent;
   const currentQuizLang = poll.participant.languageCode;
 
   let screenTitle = t("participant.waiting");
   if (session.phase === "finished") screenTitle = t("participant.finished");
+  else if (answerRevealed) screenTitle = t("participant.correctAnswer");
   else if (view?.isSample) screenTitle = t("participant.sampleTitle");
   else if (view) screenTitle = t("participant.questionTitle");
 
   const isAnswering =
     (session.phase === "sample" || session.phase === "question") &&
     !!view &&
-    !answered;
+    !answered &&
+    !answerRevealed;
 
   const questionShownAtMs = session.questionStartedAt
     ? new Date(session.questionStartedAt).getTime()
@@ -128,7 +133,21 @@ export function ParticipantScreen({
 
           {(session.phase === "sample" || session.phase === "question") &&
             view &&
-            answered && (
+            answerRevealed && (
+              <AnswerRevealBoard
+                question={poll.currentQuestion!}
+                languageCodes={[currentQuizLang]}
+                correctAnswer={poll.currentQuestion!.correctAnswer}
+                participantAnswer={poll.currentAnswerSelected}
+                correctLabel={t("participant.correctAnswer")}
+                yourAnswerLabel={t("participant.yourAnswer")}
+              />
+            )}
+
+          {(session.phase === "sample" || session.phase === "question") &&
+            view &&
+            answered &&
+            !answerRevealed && (
               <div className="space-y-4 pb-4">
                 {view.isSample && (
                   <p className="rounded-lg bg-amber-100 px-3 py-2 text-center text-sm font-medium text-amber-900">
@@ -159,77 +178,15 @@ export function ParticipantScreen({
       )}
 
       {isAnswering && view && (
-        <form
-          method="post"
-          action={`${baseUrl}/api/session/${sessionId}/answer-redirect`}
-          className="flex min-h-0 flex-1 flex-col"
-        >
-          <input type="hidden" name="ui" value={ui} />
-          <input type="hidden" name="participantId" value={participantId} />
-          <input type="hidden" name="questionId" value={view.id} />
-          <input
-            type="hidden"
-            name="questionShownAtMs"
-            value={String(questionShownAtMs)}
-          />
-
-          <div className="shrink-0 space-y-2 border-b border-slate-100 bg-white px-4 py-2">
-            {view.isSample && (
-              <p className="rounded-lg bg-amber-100 px-3 py-1.5 text-center text-xs font-medium text-amber-900">
-                {t("participant.sampleNote")}
-              </p>
-            )}
-            {view.timeLimitSeconds > 0 && (
-              <p className="text-center text-sm font-medium text-slate-600">
-                {view.timeLimitSeconds}
-                {t("common.seconds")}
-              </p>
-            )}
-          </div>
-
-          <div className="theme-main min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-4 py-4">
-            <div className="space-y-4 pb-4">
-              <p className="text-lg font-bold leading-relaxed text-slate-900">
-                {view.text}
-              </p>
-
-              <div className="space-y-2">
-                {CHOICE_LABELS.map((label, index) => {
-                  const text = view[`choice${label}` as keyof typeof view] as string;
-                  return (
-                    <label
-                      key={label}
-                      className="flex cursor-pointer items-start gap-3 rounded-xl border-2 border-slate-200 bg-white p-4 shadow-sm has-[:checked]:border-amber-500"
-                    >
-                      <input
-                        type="radio"
-                        name="selected"
-                        value={label}
-                        required={index === 0}
-                        className="mt-1 h-5 w-5 shrink-0 accent-amber-500"
-                      />
-                      <span className="flex gap-2 text-base leading-snug text-slate-900">
-                        <span className="font-bold text-amber-600">
-                          {label}.
-                        </span>
-                        <span>{text}</span>
-                      </span>
-                    </label>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          <div className="shrink-0 border-t border-slate-200 bg-white px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-            <button
-              type="submit"
-              className="w-full min-h-[52px] rounded-lg bg-amber-500 px-6 py-3 text-lg font-bold text-slate-950 shadow-lg"
-            >
-              {t("common.confirm")}
-            </button>
-          </div>
-        </form>
+        <ParticipantAnswerForm
+          baseUrl={baseUrl}
+          sessionId={sessionId}
+          participantId={participantId}
+          ui={ui}
+          view={view}
+          questionShownAtMs={questionShownAtMs}
+          initialLiveKey={initialLiveKey}
+        />
       )}
     </>
   );

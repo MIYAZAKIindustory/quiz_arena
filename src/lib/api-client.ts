@@ -109,12 +109,19 @@ export const api = {
 
   sessionControl: (
     sessionId: string,
-    action: "start" | "next" | "previous" | "goto",
-    step?: import("@/lib/session-steps").SessionStep
+    action: "start" | "next" | "previous" | "goto" | "setRevealMode",
+    options?: {
+      step?: import("@/lib/session-steps").SessionStep;
+      enabled?: boolean;
+    }
   ) =>
     fetchJson<{ session: QuizSession }>(`/api/session/${sessionId}/control`, {
       method: "POST",
-      body: JSON.stringify({ action, step }),
+      body: JSON.stringify({
+        action,
+        step: options?.step,
+        enabled: options?.enabled,
+      }),
     }),
 };
 

@@ -235,6 +235,8 @@ export const repository = {
       currentQuestionIndex: -1,
       questionStartedAt: null,
       createdAt: new Date().toISOString(),
+      revealAnswerAfterQuestion: false,
+      answerRevealed: false,
       quizSnapshot: snapshot,
     };
     updateStore((s) => {
@@ -360,6 +362,7 @@ export const repository = {
         phase: "sample",
         currentQuestionIndex: 0,
         questionStartedAt: new Date().toISOString(),
+        answerRevealed: false,
       };
     }).sessions.find((x) => x.id === sessionId) ?? null;
   },
@@ -410,6 +413,7 @@ export const repository = {
         phase,
         currentQuestionIndex,
         questionStartedAt: startedAt,
+        answerRevealed: false,
       };
     }).sessions.find((x) => x.id === sessionId) ?? null;
   },
@@ -417,6 +421,22 @@ export const repository = {
   advanceSession(sessionId: string): QuizSession | null {
     const session = this.getSession(sessionId);
     if (!session) return null;
+
+    const revealEnabled = session.revealAnswerAfterQuestion ?? false;
+    const isQuestionPhase =
+      session.phase === "sample" || session.phase === "question";
+
+    if (revealEnabled && isQuestionPhase && !session.answerRevealed) {
+      return updateStore((s) => {
+        const idx = s.sessions.findIndex((x) => x.id === sessionId);
+        if (idx < 0) return;
+        s.sessions[idx] = {
+          ...s.sessions[idx],
+          answerRevealed: true,
+        };
+      }).sessions.find((x) => x.id === sessionId) ?? null;
+    }
+
     const steps = buildSessionSteps(this.getSortedQuestionsForSession(session));
     const current = sessionToStep(session);
     const idx = stepIndex(steps, current);
@@ -427,11 +447,49 @@ export const repository = {
   retreatSession(sessionId: string): QuizSession | null {
     const session = this.getSession(sessionId);
     if (!session) return null;
+
+    if (session.answerRevealed) {
+      return updateStore((s) => {
+        const idx = s.sessions.findIndex((x) => x.id === sessionId);
+        if (idx < 0) return;
+        s.sessions[idx] = {
+          ...s.sessions[idx],
+          answerRevealed: false,
+        };
+      }).sessions.find((x) => x.id === sessionId) ?? null;
+    }
+
     const steps = buildSessionSteps(this.getSortedQuestionsForSession(session));
     const current = sessionToStep(session);
     const idx = stepIndex(steps, current);
     if (idx <= 0) return session;
     return this.goToStep(sessionId, steps[idx - 1]);
+  },
+
+  setRevealAnswerMode(sessionId: string, enabled: boolean): QuizSession | null {
+    return updateStore((s) => {
+      const idx = s.sessions.findIndex((x) => x.id === sessionId);
+      if (idx < 0) return;
+      s.sessions[idx] = {
+        ...s.sessions[idx],
+        revealAnswerAfterQuestion: enabled,
+      };
+    }).sessions.find((x) => x.id === sessionId) ?? null;
+  },
+
+  getParticipantAnswer(
+    sessionId: string,
+    participantId: string,
+    questionId: string
+  ) {
+    return memoryStore
+      .get()
+      .answers.find(
+        (a) =>
+          a.sessionId === sessionId &&
+          a.participantId === participantId &&
+          a.questionId === questionId
+      );
   },
 
   submitAnswer(params: {
