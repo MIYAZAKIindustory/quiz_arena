@@ -12,6 +12,7 @@ const FALLBACK_NAMES: Record<string, string> = {
   ja: "日本語",
   en: "English",
   zh: "中文",
+  ms: "Malay",
 };
 
 export function resolveLanguage(

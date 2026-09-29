@@ -2,13 +2,11 @@
 
 import type { ReactNode } from "react";
 import { translate } from "@/i18n/messages";
-import { uiLocaleFullLabels, type UiLocale } from "@/lib/ui-locale";
+import { UI_LOCALES, uiLocaleFullLabels, type UiLocale } from "@/lib/ui-locale";
 import type { Language } from "@/types";
 
-const UI_OPTIONS: UiLocale[] = ["ja", "en", "zh"];
-
-/** メインモニター：英→中→日 */
-export const DISPLAY_GUIDE_LOCALES: UiLocale[] = ["en", "zh", "ja"];
+/** メインモニターの言語説明（英→中→日→マレー） */
+export const DISPLAY_GUIDE_LOCALES: UiLocale[] = ["en", "zh", "ja", "ms"];
 
 interface JoinLanguageGuideProps {
   quizLanguages: Language[];
@@ -100,7 +98,7 @@ function JoinLanguageGuideBlock({
             whatIs={t("display.languageGuideUiWhat")}
           >
             <div className="flex flex-1 flex-wrap items-center justify-center gap-1.5">
-              {UI_OPTIONS.map((code) => (
+              {UI_LOCALES.map((code) => (
                 <span
                   key={code}
                   className="rounded-lg bg-amber-500 px-3 py-1 text-[clamp(0.75rem,1.25vh,1rem)] font-bold leading-tight text-slate-900"

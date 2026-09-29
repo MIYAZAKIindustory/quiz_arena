@@ -1,10 +1,8 @@
 "use client";
 
 import { useLocale } from "@/components/LocaleProvider";
+import { uiLocaleFullLabels, uiLocaleLabels, UI_LOCALES } from "@/lib/ui-locale";
 import type { UiLocale } from "@/lib/ui-locale";
-import { uiLocaleFullLabels, uiLocaleLabels } from "@/lib/ui-locale";
-
-const locales: UiLocale[] = ["ja", "en", "zh"];
 
 interface UiLanguageSwitchProps {
   className?: string;
@@ -38,7 +36,7 @@ export function UiLanguageSwitch({
         role="group"
         aria-label={t("common.uiLanguage")}
       >
-        {locales.map((code) => (
+        {UI_LOCALES.map((code) => (
           <button
             key={code}
             type="button"

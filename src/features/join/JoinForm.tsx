@@ -7,9 +7,7 @@ import {
 } from "@/lib/quiz-languages";
 import { repository } from "@/lib/storage/repository";
 import type { UiLocale } from "@/lib/ui-locale";
-import { uiLocaleFullLabels } from "@/lib/ui-locale";
-
-const UI_OPTIONS: UiLocale[] = ["ja", "en", "zh"];
+import { UI_LOCALES, uiLocaleFullLabels } from "@/lib/ui-locale";
 
 interface JoinFormProps {
   sessionId: string;
@@ -52,7 +50,7 @@ export function JoinForm({
             {t("common.uiLanguage")}
           </p>
           <div className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-1.5">
-            {UI_OPTIONS.map((code) => (
+            {UI_LOCALES.map((code) => (
               <Link
                 key={code}
                 href={`${joinPath}?ui=${code}`}

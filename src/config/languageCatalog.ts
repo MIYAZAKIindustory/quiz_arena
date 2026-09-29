@@ -9,6 +9,7 @@ export const LANGUAGE_CATALOG: readonly Language[] = [
   { id: "catalog-vi", code: "vi", name: "Tiếng Việt" },
   { id: "catalog-th", code: "th", name: "ไทย" },
   { id: "catalog-id", code: "id", name: "Bahasa Indonesia" },
+  { id: "catalog-ms", code: "ms", name: "Malay" },
   { id: "catalog-tl", code: "tl", name: "Filipino" },
   { id: "catalog-my", code: "my", name: "မြန်မာ" },
   { id: "catalog-ne", code: "ne", name: "नेपाली" },

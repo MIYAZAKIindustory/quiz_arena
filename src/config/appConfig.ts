@@ -1,5 +1,5 @@
 /** 画面UIの既定言語（ja | en | zh） */
-export type DefaultUiLocale = "ja" | "en" | "zh";
+export type DefaultUiLocale = "ja" | "en" | "zh" | "ms";
 
 export const appConfig = {
   appName: "Quiz Arena",

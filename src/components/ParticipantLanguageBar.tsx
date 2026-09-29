@@ -1,8 +1,6 @@
 import { translate } from "@/i18n/messages";
-import { uiLocaleFullLabels, type UiLocale } from "@/lib/ui-locale";
+import { UI_LOCALES, uiLocaleFullLabels, type UiLocale } from "@/lib/ui-locale";
 import type { Language } from "@/types";
-
-const UI_OPTIONS: UiLocale[] = ["ja", "en", "zh"];
 
 interface ParticipantLanguageBarProps {
   participantBase: string;
@@ -53,7 +51,7 @@ export function ParticipantLanguageBar({
           {t("common.uiLanguage")}
         </p>
         <div className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-1.5">
-          {UI_OPTIONS.map((code) => (
+          {UI_LOCALES.map((code) => (
             <a
               key={code}
               href={`${participantBase}?ui=${code}`}

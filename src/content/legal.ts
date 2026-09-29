@@ -145,6 +145,53 @@ export const termsOfService: Record<UiLocale, LegalDoc> = {
       },
     ],
   },
+  ms: {
+    title: "Terma perkhidmatan",
+    sections: [
+      {
+        paragraphs: [
+          "Terma perkhidmatan ini (\"Terma\") terpakai kepada penggunaan Quiz Arena (\"Perkhidmatan\"). Menggunakan Perkhidmatan bermakna anda bersetuju dengan Terma ini.",
+          "Perkhidmatan mungkin disediakan sebagai laman statik. Data kuiz disimpan melalui eksport/import pada peranti anda. Fungsi sertai masa nyata mungkin memerlukan apl dijalankan dalam persekitaran anda.",
+        ],
+      },
+      {
+        heading: "1. Penafian & had liabiliti",
+        paragraphs: [
+          "Perkhidmatan disediakan \"seadanya\". Pengendali tidak menjamin ketepatan, kelengkapan, atau kesesuaian untuk tujuan tertentu.",
+          "Setakat yang dibenarkan undang-undang, pengendali tidak bertanggungjawab atas sebarang kerosakan langsung atau tidak langsung akibat penggunaan atau ketidakupayaan menggunakan Perkhidmatan.",
+          "Penganjur acara bertanggungjawab ke atas kandungan kuiz, ketepatan, harta intelek, data peribadi, keselamatan, dan pematuhan undang-undang hadiah.",
+        ],
+      },
+      {
+        heading: "2. Iklan",
+        paragraphs: [
+          "Pengendali mungkin memaparkan iklan pihak ketiga pada masa hadapan. Kandungan iklan adalah tanggungjawab pengiklan. Pengendali tidak menyokong produk yang diiklankan dan tidak bertanggungjawab atas transaksi daripada iklan.",
+        ],
+      },
+      {
+        heading: "3. Kelakuan dilarang",
+        list: [
+          "Menggunakan Perkhidmatan untuk acara atau kandungan yang menyalahi undang-undang atau tidak senonoh",
+          "Melanggar hak orang lain (hak cipta, privasi, publisiti, dll.)",
+          "Mengganggu Perkhidmatan atau mencuba kejuruteraan terbalik",
+          "Mengumpul data peribadi palsu, gangguan, atau kandungan diskriminasi atau haram",
+        ],
+      },
+      {
+        heading: "4. Perubahan & penamatan",
+        paragraphs: [
+          "Pengendali boleh mengubah Terma ini pada bila-bila masa. Terma yang dikemas kini berkuat kuasa apabila disiarkan pada Perkhidmatan.",
+          "Pengendali boleh menukar atau menghentikan Perkhidmatan tanpa notis dan tidak bertanggungjawab atas kerosakan yang timbul.",
+        ],
+      },
+      {
+        heading: "5. Undang-undang terpakai",
+        paragraphs: [
+          "Terma ini ditadbir oleh undang-undang Jepun. Pertikaian tertakluk kepada bidang kuasa eksklusif mahkamah di lokasi pengendali, melainkan undang-undang mandatori menentukan sebaliknya.",
+        ],
+      },
+    ],
+  },
 };
 
 export const privacyPolicy: Record<UiLocale, LegalDoc> = {
@@ -249,6 +296,41 @@ export const privacyPolicy: Record<UiLocale, LegalDoc> = {
         heading: "4. 联系",
         paragraphs: [
           "有关本政策的咨询，请通过菜单中「联系」所载方式联系。",
+        ],
+      },
+    ],
+  },
+  ms: {
+    title: "Dasar privasi",
+    sections: [
+      {
+        paragraphs: [
+          "Dasar privasi ini menerangkan cara maklumat dikendalikan dalam Quiz Arena (\"Perkhidmatan\").",
+        ],
+      },
+      {
+        heading: "1. Skop tanggungjawab pengendali",
+        paragraphs: [
+          "Perkhidmatan ialah alat untuk penganjur menjalankan acara sendiri. Nama, organisasi, dan jawapan peserta mungkin diproses pada peranti, pelayar, atau pelayan penganjur. Pengendali tidak bertanggungjawab atas amalan data penganjur.",
+          "Pengendali secara amnya tidak mengumpul atau menyimpan fail eksport pada peranti pengguna atau log akses hosting, kecuali sebagaimana dasar penyedia hosting.",
+        ],
+      },
+      {
+        heading: "2. Iklan & analitik masa depan",
+        paragraphs: [
+          "Jika iklan dipaparkan pada masa hadapan, rangkaian iklan mungkin menggunakan kuki. Pengendali tidak bertanggungjawab atas pengumpulan pihak ketiga. Penganjur dan peserta harus menyemak dasar penyedia tersebut.",
+        ],
+      },
+      {
+        heading: "3. Penafian",
+        paragraphs: [
+          "Pengendali menafikan semua liabiliti bagi kerosakan berkaitan Dasar ini atau Perkhidmatan, seperti yang dinyatakan dalam Terma perkhidmatan. Pengendalian data peribadi yang betul adalah kewajipan penganjur.",
+        ],
+      },
+      {
+        heading: "4. Hubungi",
+        paragraphs: [
+          "Untuk soalan tentang Dasar ini, gunakan kaedah hubungan yang disenaraikan di bawah \"Hubungi\" dalam menu.",
         ],
       },
     ],

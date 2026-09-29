@@ -14,6 +14,7 @@ import {
   UI_LOCALE_STORAGE_KEY,
   getDefaultUiLocale,
   getStoredUiLocale,
+  htmlLangForUiLocale,
 } from "@/lib/ui-locale";
 
 interface LocaleContextValue {
@@ -34,7 +35,7 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const stored = getStoredUiLocale();
     setLocaleState(stored);
-    document.documentElement.lang = stored === "zh" ? "zh-CN" : stored;
+    document.documentElement.lang = htmlLangForUiLocale(stored);
   }, []);
 
   const setLocale = useCallback((next: UiLocale) => {
@@ -44,7 +45,7 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
     } catch {
       /* プライベートブラウズ等 */
     }
-    document.documentElement.lang = next === "zh" ? "zh-CN" : next;
+    document.documentElement.lang = htmlLangForUiLocale(next);
   }, []);
 
   const t = useCallback(

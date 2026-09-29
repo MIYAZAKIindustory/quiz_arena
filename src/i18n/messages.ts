@@ -1,4 +1,5 @@
 import type { UiLocale } from "@/lib/ui-locale";
+import { ms } from "@/i18n/messages-ms";
 
 const ja = {
   app: {
@@ -251,7 +252,7 @@ const ja = {
       "司会者に「クイズを開始し直す」よう依頼し、新しいQRコードを読み取り直してください。",
     codeRequired: "参加コードを入力してください",
     languageRequired: "使用言語を選択してください",
-    quizLanguageHint: "クイズの問題・選択肢の表示言語です（右上の日/EN/中は画面の表示言語）",
+    quizLanguageHint: "クイズの問題・選択肢の表示言語です（日/EN/中/Malay は画面の表示言語）",
     namePlaceholder: "山田 太郎",
     affiliationPlaceholder: "○○建設株式会社",
   },
@@ -301,7 +302,7 @@ const ja = {
     languageGuideUiWhat:
       "スマホ画面のボタン・案内・メッセージなど、操作画面を表示する言語です。",
     languageGuideUiHint: "QRを読み取ったときの初期言語になります",
-    languageGuideUiOptions: "日本語・English・中文 の3つから選択",
+    languageGuideUiOptions: "日本語・English・中文・Malay から1つ選択",
     languageGuideQuizWhat:
       "クイズの問題文・選択肢・解説など、問題の内容そのものの言語です。",
     languageGuideQuizHint: "参加時に選び、待機中も変更できます",
@@ -587,7 +588,7 @@ const en: DeepStringRecord<typeof ja> = {
     codeRequired: "Please enter the join code",
     languageRequired: "Please select a quiz language",
     quizLanguageHint:
-      "Language for quiz questions (top-right 日/EN/中 changes screen labels)",
+      "Language for quiz questions (日/EN/中/Malay changes screen labels)",
     namePlaceholder: "John Smith",
     affiliationPlaceholder: "ABC Construction Co.",
   },
@@ -638,7 +639,7 @@ const en: DeepStringRecord<typeof ja> = {
     languageGuideUiWhat:
       "The language for buttons, labels, and messages on your phone screen.",
     languageGuideUiHint: "Set by the QR code language when you scan",
-    languageGuideUiOptions: "Choose one of: 日本語 · English · 中文",
+    languageGuideUiOptions: "Choose one of: 日本語 · English · 中文 · Malay",
     languageGuideQuizWhat:
       "The language of quiz questions, choices, and explanations—the content itself.",
     languageGuideQuizHint: "Chosen when joining; can change while waiting",
@@ -913,7 +914,7 @@ const zh: DeepStringRecord<typeof ja> = {
     sessionNotFoundHint: "请司会者重新开始测验并重新扫描二维码。",
     codeRequired: "请输入参加代码",
     languageRequired: "请选择使用语言",
-    quizLanguageHint: "测验题目显示语言（右上角 日/EN/中 切换界面文字）",
+    quizLanguageHint: "测验题目显示语言（日/EN/中/Malay 切换界面文字）",
     namePlaceholder: "张三",
     affiliationPlaceholder: "○○建设有限公司",
   },
@@ -962,7 +963,7 @@ const zh: DeepStringRecord<typeof ja> = {
     languageGuideQuizBadge: "②",
     languageGuideUiWhat: "手机画面上按钮、提示、消息等操作界面的显示语言。",
     languageGuideUiHint: "扫描二维码时的初始语言",
-    languageGuideUiOptions: "从 日本語 · English · 中文 三选一",
+    languageGuideUiOptions: "从 日本語 · English · 中文 · Malay 中选一",
     languageGuideQuizWhat: "测验题目、选项、解说等内容本身使用的语言。",
     languageGuideQuizHint: "参加时选择，等待中也可更改",
     languageGuideQuizList: "本测验可选语言",
@@ -992,7 +993,7 @@ const zh: DeepStringRecord<typeof ja> = {
 
 export type MessageTree = DeepStringRecord<typeof ja>;
 
-export const messages: Record<UiLocale, MessageTree> = { ja, en, zh };
+export const messages: Record<UiLocale, MessageTree> = { ja, en, zh, ms };
 
 function getByPath(obj: Record<string, unknown>, path: string): string | undefined {
   const keys = path.split(".");
@@ -1005,5 +1006,15 @@ function getByPath(obj: Record<string, unknown>, path: string): string | undefin
 }
 
 export function translate(locale: UiLocale, key: string): string {
-  return getByPath(messages[locale] as unknown as Record<string, unknown>, key) ?? key;
+  const tree = messages[locale] as unknown as Record<string, unknown>;
+  const hit = getByPath(tree, key);
+  if (hit) return hit;
+  if (locale !== "en") {
+    const fallback = getByPath(
+      messages.en as unknown as Record<string, unknown>,
+      key
+    );
+    if (fallback) return fallback;
+  }
+  return "";
 }

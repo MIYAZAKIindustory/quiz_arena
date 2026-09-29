@@ -15,7 +15,7 @@ export function getDocContent(
   locale: UiLocale,
   bundle: Record<UiLocale, { title: string; sections: DocSection[] }>
 ) {
-  return bundle[locale] ?? bundle.ja;
+  return bundle[locale] ?? bundle.en ?? bundle.ja;
 }
 
 interface DocPageProps {

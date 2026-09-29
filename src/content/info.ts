@@ -83,6 +83,32 @@ export const helpDoc: Record<UiLocale, InfoDoc> = {
       },
     ],
   },
+  ms: {
+    title: "Cara guna",
+    sections: [
+      {
+        heading: "1. Cipta kuiz",
+        paragraphs: [
+          "Pada editor kuiz, cipta set, tambah soalan dan bahasa. Kerja disimpan automatik dalam pelayar.",
+          "Gunakan Eksport untuk simpan fail JSON sebagai sandaran atau pindah ke PC lain.",
+        ],
+      },
+      {
+        heading: "2. Import",
+        paragraphs: [
+          "Gunakan Import untuk muat fail yang dieksport sebelum ini. Ini menggantikan set sedia ada — eksport dahulu jika perlukan sandaran.",
+        ],
+      },
+      {
+        heading: "3. Hari acara (sertai internet)",
+        paragraphs: [
+          "Jalankan npm run online pada PC pengacara. URL awam dibuat untuk QR; peserta boleh guna data mudah alih (tiada Wi‑Fi bersama).",
+          "Terus guna http://localhost:3000 untuk edit, kemudian Mula kuiz ini. Paparkan QR pada skrin utama.",
+          "Pastikan sepanduk Sertai internet hijau sebelum mula. GitHub Pages sahaja tidak boleh mengacara sesi langsung.",
+        ],
+      },
+    ],
+  },
 };
 
 export const contactDoc: Record<UiLocale, InfoDoc> = {
@@ -118,6 +144,18 @@ export const contactDoc: Record<UiLocale, InfoDoc> = {
           "有关 Quiz Arena 的咨询请联系：",
           `${appConfig.contactLabel}: ${appConfig.contactUrl}`,
           "回复可能需要时间。活动中故障请先查看「使用方法」「运行环境」。",
+        ],
+      },
+    ],
+  },
+  ms: {
+    title: "Hubungi",
+    sections: [
+      {
+        paragraphs: [
+          "Untuk pertanyaan tentang Quiz Arena, hubungi:",
+          `${appConfig.contactLabel}: ${appConfig.contactUrl}`,
+          "Sokongan mungkin mengambil masa untuk membalas. Untuk isu acara, lihat Cara guna dan Keperluan sistem dahulu.",
         ],
       },
     ],
@@ -203,6 +241,33 @@ export const requirementsDoc: Record<UiLocale, InfoDoc> = {
       },
     ],
   },
+  ms: {
+    title: "Keperluan sistem",
+    sections: [
+      {
+        heading: "Pelayar",
+        list: [
+          "Chrome / Safari / Edge terkini disyorkan",
+          "Pelayar mudah alih moden untuk peserta",
+        ],
+      },
+      {
+        heading: "Rangkaian (acara langsung)",
+        list: [
+          "Disyorkan: npm run online — PC pengacara dalam talian; telefon boleh guna data mudah alih (tiada Wi‑Fi bersama)",
+          "Pelayar pengacara boleh kekal di localhost; QR menggunakan terowong atau URL awam yang di-deploy",
+          "GitHub Pages sahaja tidak boleh menjalankan sesi langsung",
+        ],
+      },
+      {
+        heading: "Data",
+        list: [
+          "Set kuiz: storan pelayar + JSON dieksport",
+          "Sesi & jawapan: hanya apabila apl dijalankan secara tempatan",
+        ],
+      },
+    ],
+  },
 };
 
 export const aboutDoc: Record<UiLocale, InfoDoc> = {
@@ -246,6 +311,19 @@ export const aboutDoc: Record<UiLocale, InfoDoc> = {
         ],
       },
       { heading: "版本", paragraphs: [`${appConfig.version}`] },
+    ],
+  },
+  ms: {
+    title: "Perihal apl ini",
+    sections: [
+      {
+        paragraphs: [
+          `${appConfig.appName} ialah apl web untuk kuiz langsung pada skrin utama dan telefon peserta.`,
+          "Ia menyokong kuiz pelbagai bahasa, kawalan pengacara, dan kedudukan.",
+          "Direka untuk hosting statik (cth. GitHub Pages); data kuiz diurus melalui eksport/import.",
+        ],
+      },
+      { heading: "Versi", paragraphs: [`${appConfig.version}`] },
     ],
   },
 };
@@ -292,6 +370,21 @@ export const changelogDoc: Record<UiLocale, InfoDoc> = {
           "使用条款与隐私政策（日英中）",
           "司会界面更新",
           "按设备显示开始时间计回答时间",
+        ],
+      },
+    ],
+  },
+  ms: {
+    title: "Log perubahan",
+    sections: [
+      {
+        heading: `v${appConfig.version}`,
+        list: [
+          "Eksport/import kuiz (JSON)",
+          "Bahasa setiap kuiz (sehingga 5)",
+          "Terma & Privasi (JA/EN/ZH/MS)",
+          "Reka bentuk semula UI pengacara",
+          "Masa jawapan dari mula paparan peranti",
         ],
       },
     ],

@@ -2,7 +2,7 @@ import { LANGUAGE_CATALOG } from "@/config/languageCatalog";
 import { emptyTranslation } from "@/lib/questions";
 import type { Question, QuestionTranslation } from "@/types";
 
-/** 既定サンプル問題の訳（ja / en / zh は個別定義、他言語は en にフォールバック） */
+/** 既定サンプル問題の訳（ja / en / zh / ms は個別定義、他言語は en にフォールバック） */
 export const SAMPLE_DEMO_TRANSLATIONS: Record<string, QuestionTranslation> = {
   ja: {
     languageCode: "ja",
@@ -30,6 +30,15 @@ export const SAMPLE_DEMO_TRANSLATIONS: Record<string, QuestionTranslation> = {
     choiceC: "香蕉",
     choiceD: "西兰花",
     explanation: "示例题（不计分）。",
+  },
+  ms: {
+    languageCode: "ms",
+    text: "Antara berikut, yang manakah makanan berwarna merah?",
+    choiceA: "Tomato",
+    choiceB: "Timun",
+    choiceC: "Pisang",
+    choiceD: "Brokoli",
+    explanation: "Soalan contoh (tidak diambil kira).",
   },
 };
 
